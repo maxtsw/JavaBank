@@ -3,8 +3,10 @@ package com.javabank.javabank.account;
 import java.math.BigDecimal;
 
 public class Account {
-    Account (String owner) {
+    private final String owner;
 
+    Account (String owner) {
+        this.owner = owner;
     }
 
     BigDecimal getBalance() {
@@ -12,6 +14,6 @@ public class Account {
     }
 
     String getOwner() {
-        return null;
+        return this.owner;
     }
 }
