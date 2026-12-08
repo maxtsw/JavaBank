@@ -17,6 +17,10 @@ public class Account {
         return BigDecimal.ZERO;
     }
 
+    void deposit(BigDecimal amount) {
+
+    }
+
     String getOwner() {
         return this.owner;
     }

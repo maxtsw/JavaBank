@@ -29,4 +29,12 @@ class AccountTest {
     void newAccountThrowsAnErrorWhenNoNameProvided(String owner) {
         assertThrows(IllegalArgumentException.class, () -> new Account(owner));
     }
+
+    @Test
+    void depositIncreasesBalance() {
+        Account account = new Account("Alice");
+        account.deposit(new BigDecimal("50.0"));
+
+        assertEquals(new BigDecimal("50.0"), account.getBalance());
+    }
 }
