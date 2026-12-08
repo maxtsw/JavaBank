@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class AccountTest {
     @Test
     void newAccountHasZeroBalance() {
-        Account account = new Account("");
+        Account account = new Account("Alice");
         assertEquals(BigDecimal.ZERO, account.getBalance());
     }
 
