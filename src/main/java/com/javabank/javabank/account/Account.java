@@ -4,6 +4,6 @@ import java.math.BigDecimal;
 
 public class Account {
     BigDecimal getBalance() {
-        return null;
+        return BigDecimal.ZERO;
     }
 }
