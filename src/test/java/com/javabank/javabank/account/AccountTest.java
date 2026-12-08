@@ -1,6 +1,9 @@
 package com.javabank.javabank.account;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 
@@ -20,8 +23,10 @@ class AccountTest {
         assertEquals("Alice", account.getOwner());
     }
 
-    @Test
-    void newAccountThrowsAnErrorWhenNoNameProvided() {
-        assertThrows(IllegalArgumentException.class, () -> new Account(""));
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = { "", "  ", "\t", "\n" })
+    void newAccountThrowsAnErrorWhenNoNameProvided(String owner) {
+        assertThrows(IllegalArgumentException.class, () -> new Account(owner));
     }
 }
