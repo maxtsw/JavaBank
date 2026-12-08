@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AccountTest {
     @Test
@@ -17,5 +18,10 @@ class AccountTest {
     void newAccountKeepsItsOwnerName() {
         Account account = new Account("Alice");
         assertEquals("Alice", account.getOwner());
+    }
+
+    @Test
+    void newAccountThrowsAnErrorWhenNoNameProvided() {
+        assertThrows(IllegalArgumentException.class, () -> new Account(""));
     }
 }
