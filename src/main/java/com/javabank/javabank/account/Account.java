@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 
 public class Account {
     private final String owner;
+    private BigDecimal balance;
 
     Account (String owner) {
         if (owner == null || owner.isBlank()) {
@@ -11,14 +12,15 @@ public class Account {
         }
 
         this.owner = owner;
+        this.balance = BigDecimal.ZERO;
     }
 
     BigDecimal getBalance() {
-        return BigDecimal.ZERO;
+        return balance;
     }
 
     void deposit(BigDecimal amount) {
-
+        this.balance = this.balance.add(amount);
     }
 
     String getOwner() {
