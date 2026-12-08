@@ -6,6 +6,10 @@ public class Account {
     private final String owner;
 
     Account (String owner) {
+        if (owner == null || owner.isBlank()) {
+            throw new IllegalArgumentException("Owner must not be blank");
+        }
+
         this.owner = owner;
     }
 
